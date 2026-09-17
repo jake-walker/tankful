@@ -173,6 +173,8 @@ import TankfulIntents
         switch syncConfiguration.type {
         case .tracktor:
             backend = TracktorBackend(client: HTTPClient(configuration: syncConfiguration), credentials: syncConfiguration.authentication)
+        case .lubeLogger:
+            backend = LubeLoggerBackend(client: HTTPClient(configuration: syncConfiguration))
         }
 
         let engine = SyncEngine(

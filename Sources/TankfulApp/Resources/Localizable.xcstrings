@@ -766,6 +766,7 @@
 
     },
     "Tracktor" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {

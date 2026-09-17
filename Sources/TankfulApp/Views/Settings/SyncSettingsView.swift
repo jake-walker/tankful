@@ -12,6 +12,7 @@ struct SyncSettingsView: View {
     @Environment(AppEnvironment.self) internal var env
 
     @State internal var syncEnabled = false
+    @State internal var backend: BackendType = .tracktor
     @State internal var serverURL = ""
     @State internal var username = ""
     @State internal var password = ""
@@ -67,10 +68,12 @@ struct SyncSettingsView: View {
                 Toggle("Enable sync", isOn: $syncEnabled)
 
                 if syncEnabled {
-                    Picker("Backend", selection: .constant(BackendType.tracktor)) {
-                        Text("Tracktor").tag(BackendType.tracktor)
+                    Picker("Backend", selection: $backend) {
+                        ForEach(BackendType.allCases, id: \.rawValue) { item in
+                            Text(item.displayName)
+                                .tag(item)
+                        }
                     }
-                    .disabled(true)
                 }
             }
 
@@ -177,6 +180,7 @@ struct SyncSettingsView: View {
 
     private var draft: SyncSettingsDraft {
         SyncSettingsDraft(
+            backend: backend,
             syncEnabled: syncEnabled,
             serverURL: serverURL,
             username: username,
@@ -224,6 +228,7 @@ struct SyncSettingsView: View {
     private func loadSyncConfiguration() {
         guard let configuration = env.syncConfiguration else {
             syncEnabled = false
+            backend = .tracktor
             serverURL = ""
             username = ""
             password = ""
@@ -233,6 +238,7 @@ struct SyncSettingsView: View {
         }
 
         syncEnabled = true
+        backend = configuration.type
         serverURL = configuration.baseURL.absoluteString
         headers = configuration.additionalHeaders
             .sorted { $0.key.localizedCaseInsensitiveCompare($1.key) == .orderedAscending }
@@ -290,7 +296,7 @@ struct SyncSettingsView: View {
             }
 
             env.syncConfiguration = SyncConfiguration(
-                type: .tracktor,
+                type: backend,
                 baseURL: baseURL,
                 additionalHeaders: additionalHeaders,
                 authentication: authentication
@@ -328,6 +334,7 @@ struct SyncSettingsView: View {
 }
 
 internal struct SyncSettingsDraft: Equatable {
+    var backend: BackendType = .tracktor
     var syncEnabled = false
     var serverURL = ""
     var username = ""

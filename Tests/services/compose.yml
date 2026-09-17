@@ -1,0 +1,12 @@
+services:
+  lubelogger:
+    image: ghcr.io/hargata/lubelogger:latest
+    volumes:
+      - lubelogger_data:/App/Data
+      - lubelogger_keys:/root/.aspnet/DataProtection-Keys
+    ports:
+      - 8080:8080
+
+volumes:
+  lubelogger_data:
+  lubelogger_keys:
