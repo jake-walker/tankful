@@ -18,9 +18,12 @@ struct CardStyle: ViewModifier {
         content
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(withPadding ? 18 : 0)
-#if !os(Android)
+        #if !os(Android)
             .background(.regularMaterial)
             .containerShape(.rect(cornerRadius: listRowHeight / 2))
+        #else
+            .composeModifier { SurfaceContainerBackgroundModifier() }
+            .clipShape(.rect(cornerRadius: 8))
         #endif
     }
 }

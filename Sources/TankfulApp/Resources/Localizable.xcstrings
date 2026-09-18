@@ -607,6 +607,7 @@
       }
     },
     "Recent fill-ups" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {
@@ -615,6 +616,9 @@
           }
         }
       }
+    },
+    "Recent Fill-Ups" : {
+
     },
     "Save" : {
       "comment" : "Button title indicating that the current contents should be saved",
@@ -682,6 +686,7 @@
 
     },
     "Show More" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en-GB" : {
           "stringUnit" : {

@@ -38,7 +38,7 @@ struct FuelHistoryView: View {
                         if !isCompact {
                             Text(log.log.date.formatted(date: .abbreviated, time: .omitted))
                         } else {
-                            FuelLogItem(fuelLog: log)
+                            FuelLogItem(fuelLog: log, showChevron: true)
                         }
                     }
                     .fuelLogEntity(id: log.id)
@@ -89,7 +89,7 @@ struct FuelHistoryView: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 NavigationLink(value: AppRoute.addFuelLog) {
-                    Label("Add Fill-Up", systemImage: "plus")
+                    AppIconLabel(title: "Add Fill-Up", icon: .add)
                 }
             }
         }
